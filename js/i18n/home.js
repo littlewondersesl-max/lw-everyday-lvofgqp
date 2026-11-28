@@ -1,5 +1,9 @@
 /* Chinese lines for the home page, menus, section pages, lesson viewer and card titles. */
 LWLang.add({
+'General Knowledge · ages 6–9':'常识测验 · 6–9 岁',
+'General Knowledge · ages 10–12':'常识测验 · 10–12 岁',
+'Ages 6–9 · about 5 minutes. A general knowledge quiz with pictures. Listen, look, and see the answer.':'6–9 岁 · 大约 5 分钟。带图片的常识测验。听一听，看一看，然后看到答案。',
+'Ages 10–12 · about 5½ minutes. A general knowledge quiz with pictures. Some questions are a little harder.':'10–12 岁 · 大约 5 分半。带图片的常识测验。有些问题会稍难一点。',
 'Everyday Series':'日常系列','The Everyday Series':'日常系列',
 'Picture sentence flashcards, games and stories for young English learners. Pick a book to open the lesson: pages in order, with games in between.':'给小小英语学习者的图片句子闪卡、游戏和故事。选一本书打开课程：按顺序看页面，中间还有小游戏。',
 'Flashcard Packs':'闪卡包','Flashcard packs':'闪卡包','Everyday Weather':'日常天气','Household Chores':'家务活','Games':'游戏','Fractions':'分数','Alphabet Games':'字母游戏','Stories & Reading':'故事与阅读','Video lessons':'视频课','Lessons':'课程',
@@ -46,8 +50,8 @@ LWLang.add({
 'Letter Sounds':'字母发音','Ages 1–3 · hear the sound, say the letter':'1–3 岁 · 听发音，说字母',
 'Find the Letter':'找字母','Ages 1–3 · find the letter you hear':'1–3 岁 · 找出你听到的字母',
 "What's This?":'这是什么？','Ages 1–3 · name the picture':'1–3 岁 · 说出图片的名字',
-'General Knowledge · ages 3–5':'常识测验 · 3–5 岁','General Knowledge · ages 6–8':'常识测验 · 6–8 岁',
-'General Knowledge · ages 9–12':'常识测验 · 9–12 岁','General Knowledge · ages 13+':'常识测验 · 13 岁以上',
+'General Knowledge · ages 3–5':'常识测验 · 3–5 岁',
+'General Knowledge · ages 13+':'常识测验 · 13 岁以上',
 'Picture quiz · about 5 minutes':'看图测验 · 大约 5 分钟','Picture quiz · about 5½ minutes':'看图测验 · 大约 5 分半',
 'Picture Quiz for Kids':'儿童看图测验','Mixed topics · about 5 minutes':'混合主题 · 大约 5 分钟',
 "What Is He Doing?":"他在做什么？",
@@ -92,8 +96,8 @@ LWLang.add({
 'Ages 1–3 · about 3½ minutes. A voice says a letter. Find that letter on the screen.':'1–3 岁 · 大约 3 分半。声音说出一个字母。在屏幕上找出那个字母。',
 'Ages 1–3 · about 3½ minutes. Look at a picture. What is it? The voice says the word.':'1–3 岁 · 大约 3 分半。看一张图片。这是什么？声音会说出这个词。',
 'Ages 3–5 · about 5 minutes. A general knowledge quiz with pictures. Listen, look, and see the answer.':'3–5 岁 · 大约 5 分钟。带图片的常识测验。听一听，看一看，然后看到答案。',
-'Ages 6–8 · about 5 minutes. A general knowledge quiz with pictures. Listen, look, and see the answer.':'6–8 岁 · 大约 5 分钟。带图片的常识测验。听一听，看一看，然后看到答案。',
-'Ages 9–12 · about 5 minutes. A general knowledge quiz with pictures. Some questions are a little harder.':'9–12 岁 · 大约 5 分钟。带图片的常识测验。有些问题会稍难一点。',
+
+
 'Ages 13 and up · about 5½ minutes. A general knowledge quiz with pictures. The questions are the hardest in this set.':'13 岁以上 · 大约 5 分半。带图片的常识测验。这组里的问题最难。',
 'A mixed picture quiz for kids · about 5 minutes. Two pictures, a missing piece, or an odd one out. Listen, look, and see the answer.':'给孩子的混合看图测验 · 大约 5 分钟。两张图片、补全图片，或者找出不同的一项。听一听，看一看，然后看到答案。',
 'Narration: Microsoft Edge neural voice (en-US-JennyNeural).':'旁白：Microsoft Edge 神经网络语音（en-US-JennyNeural）。',
