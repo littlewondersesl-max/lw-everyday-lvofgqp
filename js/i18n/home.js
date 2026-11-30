@@ -48,7 +48,7 @@ LWLang.add({
 // video quizzes
 'Video Quizzes':'视频测验','Babies & toddlers':'婴幼儿','General knowledge by age':'按年龄的常识测验','Picture quiz':'看图测验',
 'Letter Sounds':'字母发音','Ages 1–4 · hear the sound, say the letter':'1–4 岁 · 听发音，说字母',
-'Find the Letter':'找字母','Ages 1–3 · find the letter you hear':'1–3 岁 · 找出你听到的字母',
+'Find the Letter':'找字母','Ages 1–4 · find the letter you hear':'1–4 岁 · 找出你听到的字母',
 "What's This?":'这是什么？','Ages 1–3 · name the picture':'1–3 岁 · 说出图片的名字',
 'General Knowledge · ages 3–5':'常识测验 · 3–5 岁',
 'General Knowledge · ages 13+':'常识测验 · 13 岁以上',
@@ -93,7 +93,7 @@ LWLang.add({
 'All quizzes':'全部测验','Image credits':'图片来源',
 'Watch-and-choose quizzes for different ages. A voice asks a question, then the video shows the answer. Pictures stay on the screen.':'适合不同年龄的看图选一选测验。声音提出问题，然后视频给出答案。图片会留在屏幕上。',
 'Ages 1–4 · about 3½ minutes. A voice says a letter sound. Look at the letter, then at a picture that starts with that sound.':'1–4 岁 · 大约 3 分半。声音说出字母的发音。先看字母，再看以这个音开头的图片。',
-'Ages 1–3 · about 3½ minutes. A voice says a letter. Find that letter on the screen.':'1–3 岁 · 大约 3 分半。声音说出一个字母。在屏幕上找出那个字母。',
+'Ages 1–4 · about 3½ minutes. A voice says a letter. Find that letter on the screen.':'1–4 岁 · 大约 3 分半。声音说出一个字母。在屏幕上找出那个字母。',
 'Ages 1–3 · about 3½ minutes. Look at a picture. What is it? The voice says the word.':'1–3 岁 · 大约 3 分半。看一张图片。这是什么？声音会说出这个词。',
 'Ages 3–5 · about 5 minutes. A general knowledge quiz with pictures. Listen, look, and see the answer.':'3–5 岁 · 大约 5 分钟。带图片的常识测验。听一听，看一看，然后看到答案。',
 
