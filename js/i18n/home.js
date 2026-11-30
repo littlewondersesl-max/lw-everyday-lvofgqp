@@ -49,7 +49,7 @@ LWLang.add({
 'Video Quizzes':'视频测验','Babies & toddlers':'婴幼儿','General knowledge by age':'按年龄的常识测验','Picture quiz':'看图测验',
 'Letter Sounds':'字母发音','Ages 1–4 · hear the sound, say the letter':'1–4 岁 · 听发音，说字母',
 'Find the Letter':'找字母','Ages 1–4 · find the letter you hear':'1–4 岁 · 找出你听到的字母',
-"Which One Is the...?":"哪一个是……？","Ages 1–4 · find the picture":"1–4 岁 · 找出图片","Ages 1–4 · about 3½ minutes. Which one is the apple? Which one is the car? Look at two pictures, point, then see the answer.":"1–4 岁 · 大约 3 分半。哪一个是苹果？哪一个是汽车？看两张图片，指一指，然后看到答案。","What's This?":'这是什么？','Ages 1–4 · name the picture':'1–4 岁 · 说出图片的名字',
+"Which One Is the...?":"哪一个是……？","Ages 1–4 · find the picture":"1–4 岁 · 找出图片","Ages 1–4 · about 3½ minutes. Which one is the apple? Which one is the car? Look at two pictures, point, then see the answer.":"1–4 岁 · 大约 3 分半。哪一个是苹果？哪一个是汽车？看两张图片，指一指，然后看到答案。","General Knowledge · ages 1–4":"常识 · 1–4 岁","Ages 1–4 · simple questions about our world":"1–4 岁 · 关于我们世界的简单问题","Ages 1–4 · about 3½ minutes. Which one can fly? Which one do we drink? Two pictures, one easy question each.":"1–4 岁 · 大约 3 分半。哪一个会飞？哪一个是我们喝的？两张图片，每次一个简单的问题。","What's This?":'这是什么？','Ages 1–4 · name the picture':'1–4 岁 · 说出图片的名字',
 'General Knowledge · ages 3–5':'常识测验 · 3–5 岁',
 'General Knowledge · ages 13+':'常识测验 · 13 岁以上',
 'Picture quiz · about 5 minutes':'看图测验 · 大约 5 分钟','Picture quiz · about 5½ minutes':'看图测验 · 大约 5 分半',
