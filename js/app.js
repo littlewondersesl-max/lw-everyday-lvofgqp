@@ -1,6 +1,6 @@
 (function(){
 const D=window.LW, Q=s=>document.querySelector(s);
-const SECTIONS=[['packs','Flashcard Packs'],['weather','Everyday Weather'],['chores','Household Chores'],['games','Games'],['fractions','Fractions'],['alphabet','Alphabet Games'],['stories','Stories & Reading'],['videos','Video lessons'],['quizzes','Video Quizzes'],['lessons','Lessons']];
+const SECTIONS=[['packs','Flashcard Packs'],['weather','Everyday Weather'],['chores','Household Chores'],['games','Games'],['fractions','Fractions'],['alphabet','Alphabet Games'],['stories','Stories & Reading'],['videos','Video lessons'],['quizzes','Video Quizzes'],['lessons','Lessons'],['magic-e','Magic e']];
 // Video lessons: watch-and-choose series and frame-video stories (progress type videoSeries / video)
 const VIDEO={'games/everyday-english/index.html':'11 video lessons · watch, tap, see','stories/comic-stories/index.html':'10 video lessons · teacher notes'};
 D.items.forEach(x=>{if(x.href in VIDEO){x.section='videos';x.sub=VIDEO[x.href]}else if(x.group==='Conversations')x.section='videos'});
@@ -28,7 +28,8 @@ const NAV=[
   ['Stories & Reading','stories'],
   ['Video lessons',()=>entries('videos')],
   ['Video Quizzes',()=>{const l=entries('quizzes');const g=e=>e.group||'';return {main:l.filter(e=>!g(e)),groups:[...new Set(l.filter(g).map(g))].map(n=>[n,l.filter(e=>g(e)===n)])}}],
-  ['Lessons',()=>{const l=entries('lessons');const g=e=>(e.book&&e.book.group)||e.group||'';return {main:l.filter(e=>!g(e)),groups:[...new Set(l.filter(g).map(g))].map(n=>[n,l.filter(e=>g(e)===n)])}}]
+  ['Lessons',()=>{const l=entries('lessons');const g=e=>(e.book&&e.book.group)||e.group||'';return {main:l.filter(e=>!g(e)),groups:[...new Set(l.filter(g).map(g))].map(n=>[n,l.filter(e=>g(e)===n)])}}],
+  ['Magic e',()=>entries('magic-e')]
 ];
 function link(e,cls){cls=cls?` class="${cls}"`:'';return e.href?`<a${cls} href="${e.href}">${esc(e.title)}</a>`:e.links?e.links.map(l=>`<a${cls} href="${l[1]}">${esc(e.title.split('—')[0].trim())}: ${esc(l[0])}</a>`).join(''):`<span class="soon">${esc(e.title)} (soon)</span>`}
 function navBody(name,src){
