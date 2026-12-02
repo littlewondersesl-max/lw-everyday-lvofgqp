@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mia — Magic e Worksheets</title>
+<style>
+@font-face { font-family: "Baloo2"; src: url("fonts/Baloo2-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Baloo2"; src: url("fonts/Baloo2-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Baloo2"; src: url("fonts/Baloo2-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Baloo2"; src: url("fonts/Baloo2-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Baloo2"; src: url("fonts/Baloo2-ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-ExtraBold.ttf"); font-weight: 800; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: A4; margin: 0; }
+html, body {
+  background: #fff;
+  font-family: "Nunito", "DejaVu Sans", sans-serif;
+  color: #2a2a2a;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  width: 210mm;
+  height: 297mm;
+  page-break-after: always;
+  break-after: page;
+  overflow: hidden;
+  position: relative;
+  background: #FFFDF8;
+  padding: 9.5mm 12mm 13mm 12mm;
+  display: flex;
+  flex-direction: column;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+
+/* ----- header ----- */
+.hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3.2mm 4.5mm;
+  border-radius: 4.5mm;
+  color: #fff;
+  margin-bottom: 3.5mm;
+  flex-shrink: 0;
+}
+.hdr h1 {
+  font-family: "Baloo2", sans-serif;
+  font-weight: 800;
+  font-size: 22pt;
+  line-height: 1;
+  letter-spacing: 0.2px;
+}
+.hdr .sub {
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  font-size: 9.5pt;
+  opacity: 0.95;
+  margin-top: 1mm;
+}
+.hdr .badges { display: flex; gap: 2.2mm; }
+.badge {
+  background: rgba(255,255,255,0.22);
+  border: 1.5px solid rgba(255,255,255,0.7);
+  border-radius: 2.2mm;
+  padding: 1.4mm 3mm;
+  font-family: "Baloo2", sans-serif;
+  font-weight: 700;
+  font-size: 13pt;
+  letter-spacing: 0.5px;
+}
+.purple { background: linear-gradient(135deg, #6B45B6 0%, #8256C8 100%); }
+.teal   { background: linear-gradient(135deg, #1A7E8C 0%, #2A9AAA 100%); }
+.green  { background: linear-gradient(135deg, #2E8A48 0%, #3FA05A 100%); }
+.coral  { background: linear-gradient(135deg, #D4652E 0%, #E07A3D 100%); }
+.slate  { background: linear-gradient(135deg, #3D4A5C 0%, #556274 100%); }
+
+.meta {
+  display: flex;
+  gap: 8mm;
+  font-size: 12pt;
+  font-weight: 700;
+  margin-bottom: 3.2mm;
+  flex-shrink: 0;
+  align-items: flex-end;
+}
+.meta .field { display: flex; align-items: flex-end; gap: 2mm; flex: 1; }
+.meta .lbl { white-space: nowrap; }
+.meta .line {
+  flex: 1;
+  border-bottom: 1.6px solid #555;
+  height: 7mm;
+}
+
+.tip {
+  background: #F4EDFF;
+  border: 1.5px solid #D4C2F0;
+  border-radius: 3mm;
+  padding: 2.4mm 3.5mm;
+  font-size: 11pt;
+  line-height: 1.35;
+  margin-bottom: 3.2mm;
+  flex-shrink: 0;
+}
+.tip strong { font-weight: 800; color: #5A35A0; }
+.silent {
+  display: inline-block;
+  width: 6.2mm; height: 6.2mm;
+  border: 1.6px solid #888;
+  border-radius: 1.2mm;
+  text-align: center;
+  line-height: 5.6mm;
+  font-weight: 800;
+  color: #888;
+  font-size: 10pt;
+  position: relative;
+  background: #f3f3f3;
+}
+.ex { font-weight: 800; color: #5A35A0; }
+
+.sec {
+  font-family: "Baloo2", sans-serif;
+  font-weight: 700;
+  font-size: 12.5pt;
+  color: #fff;
+  background: #6B45B6;
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5mm;
+  padding: 1.2mm 3.5mm 1.4mm;
+  border-radius: 2.4mm;
+  margin-bottom: 2.2mm;
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+.sec.tealbg { background: #1A7E8C; }
+.sec.greenbg { background: #2E8A48; }
+.sec.coralbg { background: #D4652E; }
+.sec .num {
+  background: #fff;
+  color: #6B45B6;
+  width: 6.5mm; height: 6.5mm;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5pt;
+  font-weight: 800;
+  font-family: "Baloo2", sans-serif;
+}
+.sec.tealbg .num { color: #1A7E8C; }
+.sec.greenbg .num { color: #2E8A48; }
+.sec.coralbg .num { color: #D4652E; }
+.instr {
+  font-size: 11pt;
+  font-weight: 600;
+  margin: -0.5mm 0 2.2mm 0;
+  color: #333;
+  flex-shrink: 0;
+}
+
+.bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8mm 2.2mm;
+  background: #FFF6DC;
+  border: 1.5px solid #F0D48A;
+  border-radius: 2.5mm;
+  padding: 2mm 3mm;
+  margin-bottom: 2.8mm;
+  flex-shrink: 0;
+  align-items: center;
+}
+.bank .blab { font-weight: 800; font-size: 9.5pt; color: #8A6A10; margin-right: 1mm; }
+.chip {
+  background: #fff;
+  border: 1.4px solid #E2C36A;
+  border-radius: 2mm;
+  padding: 0.6mm 2.6mm 0.8mm;
+  font-weight: 800;
+  font-size: 11.5pt;
+  color: #3a3a3a;
+}
+
+/* ----- page 1 grid ----- */
+.sort {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2.0mm 3mm;
+  margin-bottom: 2.4mm;
+  flex: 0 0 auto;
+}
+.card {
+  background: #fff;
+  border: 1.5px solid #E0D6C8;
+  border-radius: 3mm;
+  padding: 1.6mm 1.8mm 1.8mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 0.5mm 1.2mm rgba(80,50,20,0.06);
+}
+.card img {
+  height: 23mm;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+.wline {
+  width: 100%;
+  height: 7.6mm;
+  border-bottom: 1.7px solid #6a8eb5;
+  margin-top: 0.6mm;
+}
+.ticks {
+  display: flex;
+  gap: 1.4mm;
+  margin-top: 1.4mm;
+  width: 100%;
+  justify-content: space-between;
+  font-size: 8.2pt;
+  font-weight: 800;
+}
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 0.8mm;
+  color: #555;
+}
+.box {
+  width: 3.6mm; height: 3.6mm;
+  border: 1.5px solid #666;
+  border-radius: 0.7mm;
+  background: #fff;
+  flex-shrink: 0;
+}
+.tick.ae { color: #6B45B6; }
+.tick.ie { color: #1A7E8C; }
+.tick.oe { color: #C45A1A; }
+
+.missing {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2mm;
+  flex: 0 0 auto;
+}
+.mcard {
+  background: #fff;
+  border: 1.5px solid #E0D6C8;
+  border-radius: 3mm;
+  padding: 1.6mm 1.2mm 2mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.mcard img {
+  height: 19.5mm;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+.pattern {
+  display: flex;
+  align-items: flex-end;
+  gap: 1mm;
+  margin-top: 1.8mm;
+  font-family: "Baloo2", sans-serif;
+  font-weight: 700;
+  font-size: 14pt;
+  color: #333;
+}
+.lbox {
+  width: 7.2mm;
+  height: 8.2mm;
+  border: 1.8px solid #6B45B6;
+  border-radius: 1.3mm;
+  background: #F7F2FF;
+}
+.vowel {
+  width: 5.5mm;
+  text-align: center;
+  padding-bottom: 0.4mm;
+  color: #6B45B6;
+}
+.silent-e {
+  width: 5.5mm;
+  text-align: center;
+  padding-bottom: 0.4mm;
+  color: #999;
+}
+
+.pgfoot {
+  position: absolute;
+  bottom: 4mm;
+  left: 12mm;
+  right: 12mm;
+  height: 5mm;
+  background: transparent;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #8a8a8a;
+}
+
+/* ----- page 2 chants ----- */
+.chants {
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.chant {
+  background: #fff;
+  border: 1.6px solid #BFE3E8;
+  border-radius: 3.5mm;
+  padding: 2.4mm 3mm;
+  display: grid;
+  grid-template-columns: 38mm 1fr;
+  gap: 3.5mm;
+  align-items: center;
+  box-shadow: 0 0.5mm 1.2mm rgba(20,60,70,0.06);
+  flex: 1 1 0;
+  min-height: 0;
+}
+.chant img.scene {
+  width: 38mm;
+  height: 32mm;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 2.5mm;
+  background: #f3f8f8;
+}
+.chant.molegrid {
+  grid-template-columns: 24mm 24mm 1fr;
+}
+.chant.molegrid img.scene {
+  width: 24mm;
+  height: 32mm;
+  object-fit: cover;
+  object-position: center;
+}
+.chant.molegrid img.mole2 {
+  object-position: center;
+  width: 24mm;
+}
+.ctitle {
+  font-family: "Baloo2", sans-serif;
+  font-weight: 800;
+  font-size: 14pt;
+  color: #1A7E8C;
+  line-height: 1.1;
+  margin-bottom: 1.2mm;
+}
+.clines {
+  font-size: 12pt;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #222;
+}
+.blank {
+  display: inline-block;
+  min-width: 22mm;
+  border-bottom: 1.8px solid #1A7E8C;
+  height: 6.5mm;
+  vertical-align: baseline;
+  margin: 0 0.6mm;
+}
+.chant .minibank {
+  margin-top: 1.4mm;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4mm;
+  align-items: center;
+}
+.chant .minibank span.w {
+  background: #E8F6F8;
+  border: 1.2px solid #9DD0D6;
+  border-radius: 1.6mm;
+  padding: 0.3mm 2.2mm 0.5mm;
+  font-weight: 800;
+  font-size: 10pt;
+  color: #145E68;
+}
+
+.circle-box {
+  background: #FFF8E8;
+  border: 1.6px solid #F0D48A;
+  border-radius: 3.5mm;
+  padding: 2.6mm 3.5mm 3mm;
+  margin-top: 2.5mm;
+  flex-shrink: 0;
+}
+.circle-box .ctitle { color: #8A6A10; font-size: 13pt; margin-bottom: 1mm; }
+.circle-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8mm 2.2mm;
+  margin-top: 1.5mm;
+}
+.circle-words span {
+  background: #fff;
+  border: 1.4px solid #E2C36A;
+  border-radius: 2mm;
+  padding: 1mm 2.8mm 1.2mm;
+  font-weight: 800;
+  font-size: 11.5pt;
+}
+
+/* ----- page 3 doing ----- */
+.doing-intro {
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+  background: #E8F5EC;
+  border: 1.5px solid #B5D9BE;
+  border-radius: 3mm;
+  padding: 2.4mm 3.5mm;
+  margin-bottom: 3mm;
+  flex-shrink: 0;
+  font-size: 12pt;
+  font-weight: 700;
+}
+.arrow-word {
+  font-family: "Baloo2", sans-serif;
+  font-weight: 800;
+  font-size: 16pt;
+  color: #2E8A48;
+  letter-spacing: 0.3px;
+}
+.doing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3.5mm;
+  flex: 0 0 auto;
+  margin-bottom: 4mm;
+}
+.dcard {
+  background: #fff;
+  border: 1.6px solid #C5DFCA;
+  border-radius: 3.5mm;
+  padding: 2.4mm;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-shadow: 0 0.5mm 1.2mm rgba(30,80,40,0.07);
+  min-height: 0;
+}
+.dcard .pic {
+  flex: 0 0 auto;
+  height: 70mm;
+  border-radius: 2.5mm;
+  overflow: hidden;
+  background: #eef2ef;
+}
+.dcard .pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.dcard .pic img.wash { object-position: 62% 50%; }
+.dcard .pic img.fold { object-position: 72% 48%; }
+.dcard .pic img.tidy { object-position: 80% 42%; }
+.dcard .hint {
+  text-align: center;
+  font-weight: 800;
+  font-size: 10.5pt;
+  color: #2E8A48;
+  margin: 2mm 0 1.5mm;
+}
+.dcard .q {
+  font-weight: 700;
+  font-size: 10.5pt;
+  text-align: center;
+  margin-bottom: 1.5mm;
+  color: #444;
+}
+.dcard .sent {
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 13pt;
+  text-align: center;
+  margin-top: 2mm;
+  padding: 1mm 0 0;
+}
+.dcard .sent .wline {
+  display: inline-block;
+  width: 38mm;
+  height: 8mm;
+  border-bottom: 1.8px solid #2E8A48;
+  vertical-align: baseline;
+}
+
+.ing-row {
+  background: #fff;
+  border: 1.6px solid #C5DFCA;
+  border-radius: 3.5mm;
+  padding: 3mm 4mm 3.2mm;
+  flex-shrink: 0;
+}
+.ing-row .instr { margin-bottom: 2.5mm; }
+.ing-items {
+  display: flex;
+  justify-content: space-around;
+  gap: 3mm;
+  font-family: "Baloo2", sans-serif;
+  font-weight: 700;
+  font-size: 14pt;
+  align-items: flex-end;
+}
+.ing-items .pair { display: flex; align-items: flex-end; gap: 2mm; }
+.ing-items .wline {
+  width: 28mm;
+  height: 8mm;
+  border-bottom: 1.8px solid #2E8A48;
+}
+
+/* ----- page 4 clothes ----- */
+.pattern-box {
+  background: #FFF1E6;
+  border: 1.5px solid #F0C8A0;
+  border-radius: 3mm;
+  padding: 2.2mm 3.5mm;
+  margin-bottom: 2.6mm;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6mm;
+  font-size: 12pt;
+  font-weight: 700;
+}
+.pattern-box .p {
+  background: #fff;
+  border: 1.4px solid #F0C8A0;
+  border-radius: 2.2mm;
+  padding: 1.4mm 3.2mm 1.6mm;
+}
+.pattern-box em { font-style: normal; color: #D4652E; font-weight: 800; }
+
+.wear-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.6mm 3.5mm;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.wcard {
+  background: #fff;
+  border: 1.5px solid #F0C8A0;
+  border-radius: 3mm;
+  padding: 2.2mm;
+  display: grid;
+  grid-template-columns: 42mm 1fr;
+  gap: 2.8mm;
+  align-items: center;
+  box-shadow: 0 0.4mm 1mm rgba(80,40,10,0.06);
+}
+.wcard .pic {
+  width: 42mm;
+  height: 34mm;
+  border-radius: 2.2mm;
+  overflow: hidden;
+  background: #fff;
+}
+.wcard .pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+  object-position: center;
+  display: block;
+}
+.wcard .pic.pjs img { object-fit: contain; object-position: center; background: #f4f0ea; }
+.wcard .pic.boots img { object-position: center 40%; }
+.wcard .who {
+  font-weight: 800;
+  font-size: 12.5pt;
+  line-height: 1.3;
+}
+.wcard .who .wline {
+  display: block;
+  width: 100%;
+  height: 8mm;
+  border-bottom: 1.8px solid #D4652E;
+  margin-top: 1mm;
+}
+
+/* ----- answer key ----- */
+.keypage { background: #F7F5F2; }
+.keypage h2.khead {
+  font-family: "Baloo2", sans-serif;
+  font-weight: 800;
+  font-size: 11.5pt;
+  color: #3D4A5C;
+  border-bottom: 2px solid #c5c5c5;
+  padding-bottom: 0.8mm;
+  margin: 1.6mm 0 1.2mm;
+}
+.kans {
+  font-size: 9.5pt;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #222;
+}
+.kans b { font-weight: 800; color: #3D4A5C; }
+.kcols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2mm 3mm;
+  font-size: 9.5pt;
+  font-weight: 600;
+}
+.kmini {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4mm 3mm;
+  margin: 1.4mm 0 0;
+}
+.kmini .ki {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 1.6mm;
+  padding: 1mm 1.6mm;
+}
+.kmini img {
+  height: 12mm;
+  width: 14mm;
+  object-fit: contain;
+  background: #fff;
+  flex-shrink: 0;
+}
+.kmini .kw { font-weight: 800; font-size: 9pt; }
+.kmini.six { grid-template-columns: repeat(6, 1fr); }
+.kmini.six .ki { flex-direction: column; text-align: center; gap: 0.8mm; padding: 1.2mm 0.6mm; }
+.kmini.six img { width: 16mm; height: 13mm; }
+.kchant { font-size: 9.5pt; font-weight: 600; margin-bottom: 1.4mm; line-height: 1.4; }
+.kchant i { font-style: normal; font-weight: 800; color: #1A7E8C; }
+.circled {
+  display: inline-block;
+  border: 1.6px solid #C45A1A;
+  border-radius: 50%;
+  padding: 0.2mm 1.4mm 0.4mm;
+  font-weight: 800;
+  margin: 0.4mm 0.4mm;
+  font-size: 9pt;
+}
+.notcircled {
+  display: inline-block;
+  padding: 0.2mm 1.4mm 0.4mm;
+  margin: 0.4mm 0.4mm;
+  font-size: 9pt;
+  color: #888;
+}
+.kphotos {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2mm;
+  margin-top: 1.2mm;
+}
+.kphotos .kp {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 2mm;
+  padding: 1.2mm;
+  text-align: center;
+  font-size: 8.5pt;
+  font-weight: 700;
+}
+.kphotos .kp img {
+  width: 100%;
+  height: 28mm;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 1.4mm;
+  display: block;
+  margin-bottom: 1mm;
+}
+.kphotos .kp img.fold { object-fit: contain; object-position: center; background: #f0eeea; }
+.kclothes {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1.5mm;
+  margin-top: 1.2mm;
+  margin-bottom: 1mm;
+}
+.kclothes .kp {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 2mm;
+  padding: 1mm;
+  text-align: center;
+  font-size: 7.8pt;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.kclothes .kp img {
+  width: 100%;
+  height: 22mm;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 1.2mm;
+  display: block;
+  margin-bottom: 0.8mm;
+}
+.kclothes .kp img.boots { object-position: 40% 70%; }
+.kclothes .kp img.pjs { object-fit: contain; object-position: center; background: #f4f0ea; }
+.kclothes .kp img.coat { object-position: 40% 40%; }
+.kclothes .kp.span2 { grid-column: span 1; }
+.note {
+  font-size: 8pt;
+  color: #666;
+  font-weight: 600;
+  margin-top: 1.4mm;
+  margin-bottom: 0;
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1 ===================== -->
+<section class="page">
+  <div class="hdr purple">
+    <div>
+      <h1>Magic e</h1>
+      <div class="sub">The silent e makes the vowel say its name</div>
+    </div>
+    <div class="badges">
+      <span class="badge">a_e</span>
+      <span class="badge">i_e</span>
+      <span class="badge">o_e</span>
+    </div>
+  </div>
+
+  <div class="meta">
+    <div class="field"><span class="lbl">Name</span><span class="line"></span></div>
+    <div class="field" style="flex:0.7"><span class="lbl">Date</span><span class="line"></span></div>
+  </div>
+
+  <div class="tip">
+    The <strong>e</strong> at the end is silent. It makes the vowel say its name.
+    &nbsp;&nbsp; <span class="ex">snake</span> &nbsp; <span class="ex">kite</span> &nbsp; <span class="ex">stone</span>
+  </div>
+
+  <div class="sec"><span class="num">1</span> Look, write and tick</div>
+  <div class="instr">Write the word under each picture. Tick the sound: a_e, i_e or o_e.</div>
+  <div class="bank">
+    <span class="blab">Word bank</span>
+    <span class="chip">snake</span><span class="chip">whale</span><span class="chip">grape</span><span class="chip">kite</span><span class="chip">lime</span><span class="chip">slide</span><span class="chip">stone</span><span class="chip">globe</span><span class="chip">cone</span>
+  </div>
+
+  <div class="sort">
+    <!-- mixed order -->
+    <div class="card">
+      <img src="crops-original/snake.jpg" alt="snake">
+      <div class="wline"></div>
+      <div class="ticks">
+        <span class="tick ae"><span class="box"></span>a_e</span>
+        <span class="tick ie"><span class="box"></span>i_e</span>
+        <span class="tick oe"><span class="box"></span>o_e</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="crops-original/stone.jpg" alt="stone">
+      <div class="wline"></div>
+      <div class="ticks">
+        <span class="tick ae"><span class="box"></span>a_e</span>
+        <span class="tick ie"><span class="box"></span>i_e</span>
+        <span class="tick oe"><span class="box"></span>o_e</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="crops-original/kite.jpg" alt="kite">
+      <div class="wline"></div>
+      <div class="ticks">
+        <span class="tick ae"><span class="box"></span>a_e</span>
+        <span class="tick ie"><span class="box"></span>i_e</span>
+        <span class="tick oe"><span class="box"></span>o_e</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="crops-original/globe.jpg" alt="globe">
+      <div class="wline"></div>
+      <div class="ticks">
+        <span class="tick ae"><span class="box"></span>a_e</span>
+        <span class="tick ie"><span class="box"></span>i_e</span>
+        <span class="tick oe"><span class="box"></span>o_e</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="crops-original/whale.jpg" alt="whale">
+      <div class="wline"></div>
+      <div class="ticks">
+        <span class="tick ae"><span class="box"></span>a_e</span>
+        <span class="tick ie"><span class="box"></span>i_e</span>
+        <span class="tick oe"><span class="box"></span>o_e</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="crops-original/lime.jpg" alt="lime">
+      <div class="wline"></div>
+      <div class="ticks">
+        <span class="tick ae"><span class="box"></span>a_e</span>
+        <span class="tick ie"><span class="box"></span>i_e</span>
+        <span class="tick oe"><span class="box"></span>o_e</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="crops-original/grape.jpg" alt="grape">
+      <div class="wline"></div>
+      <div class="ticks">
+        <span class="tick ae"><span class="box"></span>a_e</span>
+        <span class="tick ie"><span class="box"></span>i_e</span>
+        <span class="tick oe"><span class="box"></span>o_e</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="crops-original/slide.jpg" alt="slide">
+      <div class="wline"></div>
+      <div class="ticks">
+        <span class="tick ae"><span class="box"></span>a_e</span>
+        <span class="tick ie"><span class="box"></span>i_e</span>
+        <span class="tick oe"><span class="box"></span>o_e</span>
+      </div>
+    </div>
+    <div class="card">
+      <img src="crops-original/cone.jpg" alt="cone">
+      <div class="wline"></div>
+      <div class="ticks">
+        <span class="tick ae"><span class="box"></span>a_e</span>
+        <span class="tick ie"><span class="box"></span>i_e</span>
+        <span class="tick oe"><span class="box"></span>o_e</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="num">2</span> Write the missing letters</div>
+  <div class="instr">Look at the picture. Write the two missing letters. The last e is silent.</div>
+  <div class="bank">
+    <span class="blab">Letters</span>
+    <span class="chip">b</span><span class="chip">c</span><span class="chip">c</span><span class="chip">d</span><span class="chip">l</span><span class="chip">m</span><span class="chip">m</span><span class="chip">n</span><span class="chip">n</span><span class="chip">p</span><span class="chip">r</span><span class="chip">r</span>
+  </div>
+  <div class="missing">
+    <div class="mcard">
+      <img src="crops-original/dime.jpg" alt="dime">
+      <div class="pattern"><span class="lbox"></span><span class="vowel">i</span><span class="lbox"></span><span class="silent-e">e</span></div>
+    </div>
+    <div class="mcard">
+      <img src="crops-original/cane.jpg" alt="cane">
+      <div class="pattern"><span class="lbox"></span><span class="vowel">a</span><span class="lbox"></span><span class="silent-e">e</span></div>
+    </div>
+    <div class="mcard">
+      <img src="crops-original/pole.jpg" alt="pole">
+      <div class="pattern"><span class="lbox"></span><span class="vowel">o</span><span class="lbox"></span><span class="silent-e">e</span></div>
+    </div>
+    <div class="mcard">
+      <img src="crops-original/mane.jpg" alt="mane">
+      <div class="pattern"><span class="lbox"></span><span class="vowel">a</span><span class="lbox"></span><span class="silent-e">e</span></div>
+    </div>
+    <div class="mcard">
+      <img src="crops-original/robe.jpg" alt="robe">
+      <div class="pattern"><span class="lbox"></span><span class="vowel">o</span><span class="lbox"></span><span class="silent-e">e</span></div>
+    </div>
+    <div class="mcard">
+      <img src="crops-original/rice.jpg" alt="rice">
+      <div class="pattern"><span class="lbox"></span><span class="vowel">i</span><span class="lbox"></span><span class="silent-e">e</span></div>
+    </div>
+  </div>
+
+  <div class="pgfoot"><span>Magic e &nbsp;•&nbsp; a_e  i_e  o_e</span><span>1</span></div>
+</section>
+
+
+<!-- ===================== PAGE 2 ===================== -->
+<section class="page">
+  <div class="hdr teal">
+    <div>
+      <h1>Chants</h1>
+      <div class="sub">Find the magic e words</div>
+    </div>
+    <div class="badges">
+      <span class="badge">a_e</span>
+      <span class="badge">i_e</span>
+      <span class="badge">o_e</span>
+    </div>
+  </div>
+
+  <div class="meta">
+    <div class="field"><span class="lbl">Name</span><span class="line"></span></div>
+    <div class="field" style="flex:0.7"><span class="lbl">Date</span><span class="line"></span></div>
+  </div>
+
+  <div class="sec tealbg"><span class="num">3</span> Fill in the missing words</div>
+  <div class="instr">Read each chant. Write the missing magic e words from the word bank.</div>
+
+  <div class="chants">
+    <div class="chant">
+      <img class="scene" src="crops-original/ch_snake_plane.jpg" alt="A snake on a plane">
+      <div>
+        <div class="ctitle">The Snake on the Plane</div>
+        <div class="clines">
+          I see a <span class="blank"></span>.<br>
+          It sits on a <span class="blank"></span>.<br>
+          It has a big <span class="blank"></span>.<br>
+          And a happy <span class="blank"></span>.
+        </div>
+        <div class="minibank">
+          <span class="w">snake</span>
+          <span class="w">plane</span>
+          <span class="w">smile</span>
+          <span class="w">face</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chant">
+      <img class="scene" src="crops-original/ch_white_kite.jpg" alt="A white kite">
+      <div>
+        <div class="ctitle">My White Kite</div>
+        <div class="clines">
+          My <span class="blank"></span> kite<br>
+          Flies in the sky.<br>
+          I hold a green <span class="blank"></span>.
+        </div>
+        <div class="minibank">
+          <span class="w">white</span>
+          <span class="w">lime</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chant molegrid">
+      <img class="scene" src="crops-original/ch_whale_stone.jpg" alt="A whale rests on a stone">
+      <img class="scene mole2" src="crops-original/ch_whale_alone.jpg" alt="A whale swims alone">
+      <div>
+        <div class="ctitle">The Blue Whale</div>
+        <div class="clines">
+          A big blue whale<br>
+          Rests on a <span class="blank"></span>.<br>
+          A big blue whale<br>
+          Swims all <span class="blank"></span>.
+        </div>
+        <div class="minibank">
+          <span class="w">stone</span>
+          <span class="w">alone</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="circle-box">
+    <div class="ctitle">4  &nbsp;Circle the magic e words</div>
+    <div class="instr" style="margin:0">Circle every word with a silent e that makes the vowel say its name.</div>
+    <div class="circle-words">
+      <span>snake</span><span>see</span><span>plane</span><span>sits</span><span>smile</span><span>big</span><span>face</span><span>happy</span><span>white</span><span>kite</span><span>Flies</span><span>sky</span><span>lime</span><span>green</span><span>whale</span><span>blue</span><span>Rests</span><span>stone</span><span>Swims</span><span>alone</span><span>hold</span><span>My</span>
+    </div>
+  </div>
+
+  <div class="pgfoot"><span>Magic e &nbsp;•&nbsp; Chants</span><span>2</span></div>
+</section>
+
+
+<!-- ===================== PAGE 3 ===================== -->
+<section class="page">
+  <div class="hdr green">
+    <div>
+      <h1>What is she doing?</h1>
+      <div class="sub">do &nbsp;→&nbsp; doing</div>
+    </div>
+  </div>
+
+  <div class="meta">
+    <div class="field"><span class="lbl">Name</span><span class="line"></span></div>
+    <div class="field" style="flex:0.7"><span class="lbl">Date</span><span class="line"></span></div>
+  </div>
+
+  <div class="doing-intro">
+    <div>
+      We add <strong>-ing</strong> to talk about now.
+    </div>
+    <div class="arrow-word">do &nbsp;→&nbsp; doing</div>
+  </div>
+
+  <div class="sec greenbg"><span class="num">5</span> Look and write</div>
+  <div class="instr">Look at the picture. Write the sentence. Use the word bank.</div>
+  <div class="bank">
+    <span class="blab">Word bank</span>
+    <span class="chip">jumping</span>
+    <span class="chip">reading</span>
+    <span class="chip">painting</span>
+  </div>
+
+  <div class="doing-grid">
+    <div class="dcard">
+      <div class="pic"><img src="crops-original/do_jump.jpg" alt="Jump up high"></div>
+      <div class="hint">Jump up high.</div>
+      <div class="q">What is she doing?</div>
+      <div class="sent">She is <span class="wline"></span>.</div>
+    </div>
+    <div class="dcard">
+      <div class="pic"><img src="crops-original/do_read.jpg" alt="Read a book"></div>
+      <div class="hint">Read a book.</div>
+      <div class="q">What is she doing?</div>
+      <div class="sent">She is <span class="wline"></span>.</div>
+    </div>
+    <div class="dcard">
+      <div class="pic"><img src="crops-original/do_paint.jpg" alt="Paint a picture"></div>
+      <div class="hint">Paint a picture.</div>
+      <div class="q">What is she doing?</div>
+      <div class="sent">She is <span class="wline"></span>.</div>
+    </div>
+  </div>
+
+  <div class="ing-row">
+    <div class="sec greenbg" style="margin-bottom:2mm"><span class="num">6</span> Add -ing</div>
+    <div class="instr">Write the -ing form of each word.</div>
+    <div class="ing-items">
+      <div class="pair">jump &nbsp;→&nbsp; <span class="wline"></span></div>
+      <div class="pair">read &nbsp;→&nbsp; <span class="wline"></span></div>
+      <div class="pair">paint &nbsp;→&nbsp; <span class="wline"></span></div>
+    </div>
+  </div>
+
+  <div class="pgfoot"><span>What is she doing?</span><span>3</span></div>
+</section>
+
+
+<!-- ===================== PAGE 4 ===================== -->
+<section class="page">
+  <div class="hdr coral">
+    <div>
+      <h1>What is he/she wearing?</h1>
+      <div class="sub">He / She is wearing &nbsp;…</div>
+    </div>
+  </div>
+
+  <div class="meta">
+    <div class="field"><span class="lbl">Name</span><span class="line"></span></div>
+    <div class="field" style="flex:0.7"><span class="lbl">Date</span><span class="line"></span></div>
+  </div>
+
+  <div class="pattern-box">
+    <div class="p">What is <em>he</em> / <em>she</em> wearing?</div>
+    <div class="p">He / She is wearing <em>a dress</em>.</div>
+  </div>
+
+  <div class="sec coralbg"><span class="num">7</span> Look and write</div>
+  <div class="instr">Look at the picture. Complete the sentence. Use the word bank.</div>
+  <div class="bank">
+    <span class="blab">Word bank</span>
+    <span class="chip">a shirt</span><span class="chip">a dress</span><span class="chip">socks</span><span class="chip">a skirt</span><span class="chip">a sweater</span><span class="chip">shorts</span><span class="chip">a jacket</span>
+  </div>
+
+  <div class="wear-grid">
+    <div class="wcard">
+      <div class="pic"><img src="crops-original/wr_shirt.jpg" alt="a shirt"></div>
+      <div class="who">He is wearing<span class="wline"></span></div>
+    </div>
+    <div class="wcard">
+      <div class="pic"><img src="crops-original/wr_dress.jpg" alt="a dress"></div>
+      <div class="who">She is wearing<span class="wline"></span></div>
+    </div>
+    <div class="wcard">
+      <div class="pic"><img src="crops-original/wr_socks.jpg" alt="socks"></div>
+      <div class="who">She is wearing<span class="wline"></span></div>
+    </div>
+    <div class="wcard">
+      <div class="pic"><img src="crops-original/wr_skirt.jpg" alt="a skirt"></div>
+      <div class="who">She is wearing<span class="wline"></span></div>
+    </div>
+    <div class="wcard">
+      <div class="pic"><img src="crops-original/wr_sweater.jpg" alt="a sweater"></div>
+      <div class="who">He is wearing<span class="wline"></span></div>
+    </div>
+    <div class="wcard">
+      <div class="pic"><img src="crops-original/wr_shorts.jpg" alt="shorts"></div>
+      <div class="who">She is wearing<span class="wline"></span></div>
+    </div>
+    <div class="wcard">
+      <div class="pic"><img src="crops-original/wr_jacket.jpg" alt="a jacket"></div>
+      <div class="who">He is wearing<span class="wline"></span></div>
+    </div>
+  </div>
+
+  <div class="pgfoot"><span>What is he/she wearing?</span><span>4</span></div>
+</section>
+
+
+<!-- ===================== PAGE 5 ANSWER KEY ===================== -->
+<section class="page keypage">
+  <div class="hdr slate">
+    <div>
+      <h1>Answer Key</h1>
+      <div class="sub">For the teacher &nbsp;•&nbsp; Magic e, chants, doing and wearing</div>
+    </div>
+  </div>
+
+  <h2 class="khead">Page 1  —  Magic e</h2>
+  <div class="kans"><b>1. Look, write and tick</b></div>
+  <div class="kmini">
+    <div class="ki"><img src="crops-original/snake.jpg" alt=""><span class="kw">snake — a_e</span></div>
+    <div class="ki"><img src="crops-original/stone.jpg" alt=""><span class="kw">stone — o_e</span></div>
+    <div class="ki"><img src="crops-original/kite.jpg" alt=""><span class="kw">kite — i_e</span></div>
+    <div class="ki"><img src="crops-original/globe.jpg" alt=""><span class="kw">globe — o_e</span></div>
+    <div class="ki"><img src="crops-original/whale.jpg" alt=""><span class="kw">whale — a_e</span></div>
+    <div class="ki"><img src="crops-original/lime.jpg" alt=""><span class="kw">lime — i_e</span></div>
+    <div class="ki"><img src="crops-original/grape.jpg" alt=""><span class="kw">grape — a_e</span></div>
+    <div class="ki"><img src="crops-original/slide.jpg" alt=""><span class="kw">slide — i_e</span></div>
+    <div class="ki"><img src="crops-original/cone.jpg" alt=""><span class="kw">cone — o_e</span></div>
+  </div>
+  <div class="kans" style="margin-top:2mm"><b>2. Missing letters</b>
+    &nbsp; dime &nbsp;•&nbsp; cane &nbsp;•&nbsp; pole &nbsp;•&nbsp; mane &nbsp;•&nbsp; robe &nbsp;•&nbsp; rice
+  </div>
+  <div class="kmini six" style="margin-top:1.5mm">
+    <div class="ki"><img src="crops-original/dime.jpg" alt=""><span class="kw">dime</span></div>
+    <div class="ki"><img src="crops-original/cane.jpg" alt=""><span class="kw">cane</span></div>
+    <div class="ki"><img src="crops-original/pole.jpg" alt=""><span class="kw">pole</span></div>
+    <div class="ki"><img src="crops-original/mane.jpg" alt=""><span class="kw">mane</span></div>
+    <div class="ki"><img src="crops-original/robe.jpg" alt=""><span class="kw">robe</span></div>
+    <div class="ki"><img src="crops-original/rice.jpg" alt=""><span class="kw">rice</span></div>
+  </div>
+
+  <h2 class="khead">Page 2  —  Chants</h2>
+  <div class="kchant"><b>3. Fill in the missing words</b><br>
+    <b>The Snake on the Plane:</b> I see a <i>snake</i>. / It sits on a <i>plane</i>. / It has a big <i>smile</i>. / And a happy <i>face</i>.<br>
+    <b>My White Kite:</b> My <i>white</i> kite / Flies in the sky. / I hold a green <i>lime</i>.<br>
+    <b>The Blue Whale:</b> A big blue whale / Rests on a <i>stone</i>. / A big blue whale / Swims all <i>alone</i>.
+  </div>
+  <div class="kans"><b>4. Circle the magic e words</b> &nbsp;(circled below; the others are not magic e)</div>
+  <div style="margin-top:1mm">
+    <span class="circled">snake</span><span class="notcircled">see</span><span class="circled">plane</span><span class="notcircled">sits</span><span class="circled">smile</span><span class="notcircled">big</span><span class="circled">face</span><span class="notcircled">happy</span><span class="circled">white</span><span class="circled">kite</span><span class="notcircled">Flies</span><span class="notcircled">sky</span><span class="circled">lime</span><span class="notcircled">green</span><span class="circled">whale</span><span class="notcircled">blue</span><span class="notcircled">Rests</span><span class="circled">stone</span><span class="notcircled">Swims</span><span class="circled">alone</span><span class="notcircled">hold</span><span class="notcircled">My</span>
+  </div>
+  <div class="note">Magic e words: snake, plane, smile, face, white, kite, lime, whale, stone, alone.</div>
+
+  <h2 class="khead">Page 3  —  What is she doing?</h2>
+  <div class="kphotos">
+    <div class="kp"><img src="crops-original/do_jump.jpg" alt="">She is jumping.</div>
+    <div class="kp"><img src="crops-original/do_read.jpg" alt="">She is reading.</div>
+    <div class="kp"><img src="crops-original/do_paint.jpg" alt="">She is painting.</div>
+  </div>
+  <div class="kans" style="margin-top:1.6mm"><b>6. Add -ing:</b> &nbsp; jump → jumping &nbsp;•&nbsp; read → reading &nbsp;•&nbsp; paint → painting</div>
+
+  <h2 class="khead">Page 4  —  What is he/she wearing?</h2>
+  <div class="kclothes">
+    <div class="kp"><img src="crops-original/wr_shirt.jpg" alt="">He is wearing a shirt.</div>
+    <div class="kp"><img src="crops-original/wr_dress.jpg" alt="">She is wearing a dress.</div>
+    <div class="kp"><img src="crops-original/wr_socks.jpg" alt="">She is wearing socks.</div>
+    <div class="kp"><img src="crops-original/wr_skirt.jpg" alt="">She is wearing a skirt.</div>
+    <div class="kp"><img src="crops-original/wr_sweater.jpg" alt="">He is wearing a sweater.</div>
+    <div class="kp"><img src="crops-original/wr_shorts.jpg" alt="">She is wearing shorts.</div>
+    <div class="kp"><img src="crops-original/wr_jacket.jpg" alt="">He is wearing a jacket.</div>
+  </div>
+
+  <div class="pgfoot"><span>Answer Key &nbsp;•&nbsp; Teacher</span><span>5</span></div>
+</section>
+
+</body>
+</html>

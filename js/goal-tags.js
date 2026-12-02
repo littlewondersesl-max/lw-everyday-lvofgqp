@@ -275,6 +275,7 @@ const ITEMS={
   'lessons/word-lab/history/history-the-first-steps-on-the-moon':{label:'History Word Lab: The first steps on the Moon',lvl:'A2',bars:{vocab:.4,spelling:.2,sentences:.2,speaking:.2}},
   // ---- Jarvis beginner homework and worksheets
   'lessons/beginner-homework-1':{label:'Beginner English Homework 1',lvl:'A1',bars:{vocab:.4,sentences:.3,grammar:.3}},
+  'lessons/magic-e':{label:'Magic e Worksheets',lvl:'A1',bars:{vocab:.4,spelling:.4,sentences:.2}},
   'lessons/comparatives-worksheet':{label:'Big, Bigger, Biggest',lvl:'A2',bars:{grammar:.6,vocab:.2,spelling:.2}},
   'lessons/verbs-ed-worksheet':{label:'Create, Creating, Created',lvl:'A2',bars:{grammar:.6,vocab:.2,spelling:.2}},
   'lessons/comparatives-exceptions':{label:'Good, Better, Best',lvl:'A2',bars:{grammar:.6,vocab:.2,spelling:.2}},

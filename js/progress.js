@@ -36,6 +36,7 @@ const REG={
   'chem':{type:'worksheet'},
   'lessons/chem-word-lab':{type:'worksheet',alias:'chem'},
   'lessons/beginner-homework-1':{type:'worksheet'},
+  'lessons/magic-e':{type:'worksheet'},
   'lessons/comparatives-worksheet':{type:'worksheet'},
   'lessons/verbs-ed-worksheet':{type:'worksheet'},
   'lessons/comparatives-exceptions':{type:'worksheet'},
