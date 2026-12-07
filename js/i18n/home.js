@@ -64,6 +64,7 @@ LWLang.add({
 'Space, Sun and Sky · ages 7–10':'太空、太阳和天空 · 7–10 岁',
 'Space, Sun and Sky · ages 11–13':'太空、太阳和天空 · 11–13 岁',
 'Space, Sun and Sky · ages 14+':'太空、太阳和天空 · 14 岁以上',
+'Food and Where It Comes From':'食物和它从哪里来', 'Food and Where It Comes From · ages 7–10':'食物和它从哪里来 · 7–10 岁', 'Food and Where It Comes From · ages 11–13':'食物和它从哪里来 · 11–13 岁', 'Food and Where It Comes From · ages 14+':'食物和它从哪里来 · 14 岁以上',
 'Ages 7–10 · 12 questions, about 3½ minutes':'7–10 岁 · 12 道题，大约 3 分半',
 'Ages 11–13 · 12 questions, about 3½ minutes':'11–13 岁 · 12 道题，大约 3 分半',
 'Ages 14+ · 12 questions, about 3¼ minutes':'14 岁以上 · 12 道题，大约 3 分 15 秒',
