@@ -65,12 +65,20 @@ LWLang.add({
 'Space, Sun and Sky · ages 11–13':'太空、太阳和天空 · 11–13 岁',
 'Space, Sun and Sky · ages 14+':'太空、太阳和天空 · 14 岁以上',
 'Food and Where It Comes From':'食物和它从哪里来', 'Food and Where It Comes From · ages 7–10':'食物和它从哪里来 · 7–10 岁', 'Food and Where It Comes From · ages 11–13':'食物和它从哪里来 · 11–13 岁', 'Food and Where It Comes From · ages 14+':'食物和它从哪里来 · 14 岁以上',
+'Around the World':'环游世界', 'Around the World · ages 7–10':'环游世界 · 7–10 岁', 'Around the World · ages 11–13':'环游世界 · 11–13 岁', 'Around the World · ages 14+':'环游世界 · 14 岁以上',
 'Ages 7–10 · 12 questions, about 3½ minutes':'7–10 岁 · 12 道题，大约 3 分半',
 'Ages 11–13 · 12 questions, about 3½ minutes':'11–13 岁 · 12 道题，大约 3 分半',
 'Ages 14+ · 12 questions, about 3¼ minutes':'14 岁以上 · 12 道题，大约 3 分 15 秒',
+'Ages 7–10 · 12 questions, about 3¾ minutes':'7–10 岁 · 12 道题，大约 3 分 45 秒',
+'Ages 14+ · 12 questions, about 3 minutes':'14 岁以上 · 12 道题，大约 3 分钟',
 'Ages 7–10 · 12 questions · about 3½ minutes. A picture quiz about animals and where they live. Listen, look, and see the answer.':'7–10 岁 · 12 道题 · 大约 3 分半。关于动物和它们住在哪里的看图测验。听一听，看一看，然后看到答案。',
 'Ages 11–13 · 12 questions · about 3½ minutes. A picture quiz about animals and where they live. The questions are a step up from the 7–10 quiz.':'11–13 岁 · 12 道题 · 大约 3 分半。关于动物和它们住在哪里的看图测验。题目比 7–10 岁的测验难一些。',
 'Ages 14 and up · 12 questions · about 3¼ minutes. A picture quiz about animals and where they live. These questions are at pub-quiz level.':'14 岁以上 · 12 道题 · 大约 3 分 15 秒。关于动物和它们住在哪里的看图测验。题目相当于趣味竞赛水平。',
+
+'ages 7–10 · 12 questions · about 3¾ minutes. A picture quiz about places around the world. Listen, look, and see the answer.':'7–10 岁 · 12 道题 · 大约 3 分 45 秒。关于世界各地的看图测验。听一听，看一看，然后看到答案。',
+'ages 11–13 · 12 questions · about 3½ minutes. A picture quiz about places around the world. Listen, look, and see the answer.':'11–13 岁 · 12 道题 · 大约 3 分半。关于世界各地的看图测验。听一听，看一看，然后看到答案。',
+'ages 14+ · 12 questions · about 3 minutes. A picture quiz about places around the world. These questions are at pub-quiz level.':'14 岁以上 · 12 道题 · 大约 3 分钟。关于世界各地的看图测验。题目相当于趣味竞赛水平。',
+
 
 'Picture quiz · about 5 minutes':'看图测验 · 大约 5 分钟','Picture quiz · about 5½ minutes':'看图测验 · 大约 5 分半',
 'Picture Quiz for Kids':'儿童看图测验','Mixed topics · about 5 minutes':'混合主题 · 大约 5 分钟',
