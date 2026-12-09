@@ -281,6 +281,21 @@ const ITEMS={
   'lessons/comparatives-exceptions':{label:'Good, Better, Best',lvl:'A2',bars:{grammar:.6,vocab:.2,spelling:.2}},
   'lessons/word-maths-grade7':{label:'Word Maths, Grade 7',lvl:'B1',bars:{sentences:.5,vocab:.3,grammar:.2}},
   'lessons/word-maths-grade9':{label:'Word Maths, Grade 9',lvl:'B1',bars:{sentences:.5,vocab:.3,grammar:.2}},
+  // ---- High school discussion lessons and the Grade 3 story lesson
+  'lessons/discussion-01-message-to-the-stars':{label:'Discussion 1 · A Message to the Stars',lvl:'B1',bars:{speaking:.35,vocab:.25,sentences:.25,grammar:.15}},
+  'lessons/discussion-02-giraffe-for-the-emperor':{label:'Discussion 2 · A Giraffe for the Emperor',lvl:'B1',bars:{speaking:.35,vocab:.25,sentences:.25,grammar:.15}},
+  'lessons/discussion-03-vault-of-seeds':{label:'Discussion 3 · A Vault of Seeds in the Arctic',lvl:'B1',bars:{speaking:.35,vocab:.25,sentences:.25,grammar:.15}},
+  'lessons/discussion-04-old-noodles':{label:'Discussion 4 · A Bowl of 4,000-Year-Old Noodles',lvl:'B1',bars:{speaking:.35,vocab:.25,sentences:.25,grammar:.15}},
+  'lessons/discussion-05-great-wave':{label:'Discussion 5 · The Great Wave',lvl:'B1',bars:{speaking:.35,vocab:.25,sentences:.25,grammar:.15}},
+  'lessons/discussion-06-cuju':{label:'Discussion 6 · Cuju: Football in Ancient China',lvl:'B1',bars:{speaking:.35,vocab:.25,sentences:.25,grammar:.15}},
+  'lessons/discussion-07-glue-that-didnt-stick':{label:'Discussion 7 · The Glue That Didn’t Stick',lvl:'B1',bars:{speaking:.35,vocab:.25,sentences:.25,grammar:.15}},
+  'lessons/discussion-08-machine-from-the-sea':{label:'Discussion 8 · The Machine from the Sea',lvl:'B1',bars:{speaking:.35,vocab:.25,sentences:.25,grammar:.15}},
+  'lessons/discussion-09-language-for-everyone':{label:'Discussion 9 · A Language for Everyone',lvl:'B1',bars:{speaking:.35,vocab:.25,sentences:.25,grammar:.15}},
+  'lessons/discussion-10-city-of-ice':{label:'Discussion 10 · A City Made of Ice',lvl:'B1',bars:{speaking:.35,vocab:.25,sentences:.25,grammar:.15}},
+  'lessons/discussion-11-angry-letter':{label:'Discussion 11 · An Angry Letter in Clay',lvl:'B1',bars:{speaking:.35,vocab:.25,sentences:.25,grammar:.15}},
+  'lessons/discussion-12-bubble-tea':{label:'Discussion 12 · Who Invented Bubble Tea?',lvl:'B1',bars:{speaking:.35,vocab:.25,sentences:.25,grammar:.15}},
+  'lessons/word-puzzles-2':{label:'The Word Detective',lvl:'B2',bars:{vocab:.35,spelling:.45,sentences:.2}},
+  'lessons/grade3-giraffe-for-the-emperor':{label:'A Giraffe for the Emperor',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
   // ---- books outside the Everyday series (Everyday books come from goal-books.js)
 };
 // defaults for content that has no entry yet (it still scores, and is listed as "untagged" in the console)

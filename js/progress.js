@@ -42,6 +42,20 @@ const REG={
   'lessons/comparatives-exceptions':{type:'worksheet'},
   'lessons/word-maths-grade7':{type:'worksheet'},
   'lessons/word-maths-grade9':{type:'worksheet'},
+  'lessons/discussion-01-message-to-the-stars':{type:'worksheet'},
+  'lessons/discussion-02-giraffe-for-the-emperor':{type:'worksheet'},
+  'lessons/discussion-03-vault-of-seeds':{type:'worksheet'},
+  'lessons/discussion-04-old-noodles':{type:'worksheet'},
+  'lessons/discussion-05-great-wave':{type:'worksheet'},
+  'lessons/discussion-06-cuju':{type:'worksheet'},
+  'lessons/discussion-07-glue-that-didnt-stick':{type:'worksheet'},
+  'lessons/discussion-08-machine-from-the-sea':{type:'worksheet'},
+  'lessons/discussion-09-language-for-everyone':{type:'worksheet'},
+  'lessons/discussion-10-city-of-ice':{type:'worksheet'},
+  'lessons/discussion-11-angry-letter':{type:'worksheet'},
+  'lessons/discussion-12-bubble-tea':{type:'worksheet'},
+  'lessons/word-puzzles-2':{type:'worksheet'},
+  'lessons/grade3-giraffe-for-the-emperor':{type:'worksheet'},
 };
 EVG.forEach(x=>{REG['games/mm-'+x]={type:'game',ring:3,unit:'levels'}});
 function register(id,type,opts){REG[id]=Object.assign({},REG[id]||{},opts||{},{type});return REG[id]}

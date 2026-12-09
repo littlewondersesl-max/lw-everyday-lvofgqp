@@ -7,7 +7,7 @@ a{color:var(--pur)}
 .menu{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}.burger{display:none;margin-left:auto;font-size:24px;border:0;background:var(--lav);border-radius:12px;padding:4px 12px}
 .dd{position:relative}.ddb{border:0;background:var(--bg);border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;color:var(--pur);cursor:pointer}
 .ddb:hover,.dd.open .ddb{background:var(--lav)}
-.ddm{display:none;position:absolute;right:0;top:110%;min-width:300px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:8px}
+.ddm{display:none;position:absolute;right:0;top:110%;min-width:300px;max-height:calc(100vh - 110px);overflow-y:auto;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:8px}
 .dd.open .ddm{display:block}.ddm a,.ddm .soon{display:block;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700}
 .ddm a:hover{background:var(--mint)}.soon{color:#aaa!important}
 .ddm a.pin{background:var(--lav);color:var(--pur);font-weight:900;border-left:4px solid var(--pur);margin-bottom:4px}
@@ -45,7 +45,7 @@ a{color:var(--pur)}
 .dlb{display:inline-block;margin:4px 8px 4px 0;background:var(--mint);padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:800;color:#22735f}.hint{font-size:13px;color:#8a7ca0}
 .textpage{max-width:800px;margin:0 auto;padding:20px}.textpage pre{white-space:pre-wrap;font-family:inherit;font-size:18px;line-height:1.6;background:#fff;padding:20px;border-radius:18px}
 @media (max-width:760px){.burger{display:block}.menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#fff;padding:8px;box-shadow:0 8px 20px rgba(0,0,0,.1)}
-.menu.show{display:flex}.ddm{position:static;box-shadow:none;min-width:0}.hero{flex-direction:column;text-align:center;margin:14px}.hero img{width:90px}
+.menu.show{display:flex;max-height:calc(100vh - 72px);overflow-y:auto}.ddm{position:static;box-shadow:none;min-width:0;max-height:none;overflow:visible}.hero{flex-direction:column;text-align:center;margin:14px}.hero img{width:90px}
 .brand span{font-size:16px}.controls button{padding:10px 16px}.stagewrap{padding:6px}.th{width:90px}}
 
 .stage.isgame{aspect-ratio:auto;height:min(82vh,860px)}
