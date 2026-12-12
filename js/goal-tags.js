@@ -301,6 +301,16 @@ const ITEMS={
   'lessons/grade3-a-city-made-of-ice':{label:'A City Made of Ice',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
   'lessons/grade3-a-bowl-of-4000-year-old-noodles':{label:'A Bowl of 4,000-Year-Old Noodles',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
   'lessons/grade3-the-glue-that-didnt-stick':{label:'The Glue That Didn’t Stick',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
+  'lessons/grade3-cai-luns-better-paper':{label:'Cai Lun’s Better Paper',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
+  'lessons/grade3-the-army-under-the-ground':{label:'The Army Under the Ground',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
+  'lessons/grade3-why-do-pandas-eat-all-day':{label:'Why Do Pandas Eat All Day?',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
+  'lessons/grade3-the-kite-from-long-ago':{label:'The Kite from Long Ago',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
+  'lessons/grade3-the-dog-who-waited':{label:'The Dog Who Waited',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
+  'lessons/grade3-how-chopsticks-began':{label:'How Chopsticks Began',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
+  'lessons/grade3-the-potato-chip-story':{label:'The Potato Chip Story',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
+  'lessons/grade3-the-giant-squid':{label:'The Giant Squid',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
+  'lessons/grade3-a-pencil-has-no-lead':{label:'A Pencil Has No Lead!',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
+  'lessons/grade3-rice-in-the-great-wall':{label:'Rice in the Great Wall',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
   // ---- books outside the Everyday series (Everyday books come from goal-books.js)
 };
 // defaults for content that has no entry yet (it still scores, and is listed as "untagged" in the console)

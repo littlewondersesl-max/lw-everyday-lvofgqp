@@ -61,6 +61,16 @@ const REG={
   'lessons/grade3-a-city-made-of-ice':{type:'worksheet'},
   'lessons/grade3-a-bowl-of-4000-year-old-noodles':{type:'worksheet'},
   'lessons/grade3-the-glue-that-didnt-stick':{type:'worksheet'},
+  'lessons/grade3-cai-luns-better-paper':{type:'worksheet'},
+  'lessons/grade3-the-army-under-the-ground':{type:'worksheet'},
+  'lessons/grade3-why-do-pandas-eat-all-day':{type:'worksheet'},
+  'lessons/grade3-the-kite-from-long-ago':{type:'worksheet'},
+  'lessons/grade3-the-dog-who-waited':{type:'worksheet'},
+  'lessons/grade3-how-chopsticks-began':{type:'worksheet'},
+  'lessons/grade3-the-potato-chip-story':{type:'worksheet'},
+  'lessons/grade3-the-giant-squid':{type:'worksheet'},
+  'lessons/grade3-a-pencil-has-no-lead':{type:'worksheet'},
+  'lessons/grade3-rice-in-the-great-wall':{type:'worksheet'},
 };
 EVG.forEach(x=>{REG['games/mm-'+x]={type:'game',ring:3,unit:'levels'}});
 function register(id,type,opts){REG[id]=Object.assign({},REG[id]||{},opts||{},{type});return REG[id]}
