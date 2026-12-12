@@ -296,6 +296,11 @@ const ITEMS={
   'lessons/discussion-12-bubble-tea':{label:'Discussion 12 · Who Invented Bubble Tea?',lvl:'B1',bars:{speaking:.35,vocab:.25,sentences:.25,grammar:.15}},
   'lessons/word-puzzles-2':{label:'The Word Detective',lvl:'B2',bars:{vocab:.35,spelling:.45,sentences:.2}},
   'lessons/grade3-giraffe-for-the-emperor':{label:'A Giraffe for the Emperor',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
+  'lessons/grade3-cuju-football-in-ancient-china':{label:'Cuju: Football in Ancient China',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
+  'lessons/grade3-who-invented-bubble-tea':{label:'Who Invented Bubble Tea?',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
+  'lessons/grade3-a-city-made-of-ice':{label:'A City Made of Ice',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
+  'lessons/grade3-a-bowl-of-4000-year-old-noodles':{label:'A Bowl of 4,000-Year-Old Noodles',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
+  'lessons/grade3-the-glue-that-didnt-stick':{label:'The Glue That Didn’t Stick',lvl:'A1',bars:{vocab:.45,sentences:.35,speaking:.2}},
   // ---- books outside the Everyday series (Everyday books come from goal-books.js)
 };
 // defaults for content that has no entry yet (it still scores, and is listed as "untagged" in the console)

@@ -184,6 +184,11 @@ LWLang.add({
   "Word puzzles 2 · B1–B2+": "词语谜题 2 · B1–B2+",
   "Riddles, anagrams, word ladders and a secret code. Print the PDF or work from the screen.": "谜语、字母重组、单词阶梯和密码。可以打印 PDF，也可以在屏幕上做。",
   "A Giraffe for the Emperor": "献给皇帝的长颈鹿",
+  "Cuju: Football in Ancient China": "蹴鞠：中国古代的足球",
+  "Who Invented Bubble Tea?": "谁发明了珍珠奶茶？",
+  "A City Made of Ice": "冰做的城市",
+  "A Bowl of 4,000-Year-Old Noodles": "一碗四千年前的面条",
+  "The Glue That Didn’t Stick": "粘不住的胶水",
   "Story lesson for Grade 3 · A1": "三年级故事课 · A1",
   "A short true story with words, pictures and a speaking activity. Print the PDF or work from the screen.": "一个短小的真实故事，带有单词、图片和口语活动。可以打印 PDF，也可以在屏幕上做。",
   "A1 · Grade 3": "A1 · 三年级"

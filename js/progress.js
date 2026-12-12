@@ -56,6 +56,11 @@ const REG={
   'lessons/discussion-12-bubble-tea':{type:'worksheet'},
   'lessons/word-puzzles-2':{type:'worksheet'},
   'lessons/grade3-giraffe-for-the-emperor':{type:'worksheet'},
+  'lessons/grade3-cuju-football-in-ancient-china':{type:'worksheet'},
+  'lessons/grade3-who-invented-bubble-tea':{type:'worksheet'},
+  'lessons/grade3-a-city-made-of-ice':{type:'worksheet'},
+  'lessons/grade3-a-bowl-of-4000-year-old-noodles':{type:'worksheet'},
+  'lessons/grade3-the-glue-that-didnt-stick':{type:'worksheet'},
 };
 EVG.forEach(x=>{REG['games/mm-'+x]={type:'game',ring:3,unit:'levels'}});
 function register(id,type,opts){REG[id]=Object.assign({},REG[id]||{},opts||{},{type});return REG[id]}
